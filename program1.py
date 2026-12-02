@@ -1,85 +1,68 @@
-# 1. Import TensorFlow and Check Version
-import tensorflow as tf
-print("TensorFlow Version:", tf.__version__)
+"""Demonstrate basic TensorFlow tensor and variable operations."""
 
-# 2. Creating Tensors
-
-# a) Scalar Tensor (0-D)
-a = tf.constant(5)
-print(a)
-
-# b) Vector Tensor (1-D)
-b = tf.constant([1, 2, 3, 4])
-print(b)
-
-# c) Matrix Tensor (2-D)
-c = tf.constant([[1, 2], [3, 4]])
-print(c)
-
-# d) Tensor with Specific Data Type
-d = tf.constant([1, 2, 3], dtype=tf.float32)
-print(d)
-
-# 3. Tensor Attributes
-x = tf.constant([[10, 20], [30, 40]])
-print("Shape:", x.shape)
-print("Data Type:", x.dtype)
-print("Rank (Dimensions):", tf.rank(x))
-
-# 4. Basic Arithmetic Operations on Tensors
-a = tf.constant([2, 4, 6])
-b = tf.constant([1, 3, 5])
-
-# Addition
-print("Addition:", tf.add(a, b))
-
-# Subtraction
-print("Subtraction:", tf.subtract(a, b))
-
-# Multiplication
-print("Multiplication:", tf.multiply(a, b))
-
-# Division
-print("Division:", tf.divide(a, b))
-
-# 5. Matrix Operations
-
-# a) Matrix Multiplication
-m1 = tf.constant([[1, 2], [3, 4]])
-m2 = tf.constant([[5, 6], [7, 8]])
-result = tf.matmul(m1, m2)
-print("Matrix Multiplication:\n", result)
-
-# b) Transpose of a Matrix
-transpose = tf.transpose(m1)
-print("Transpose:\n", transpose)
-
-# 6. Tensor Reshaping
-x = tf.constant([1, 2, 3, 4, 5, 6])
-reshaped = tf.reshape(x, (2, 3))
-print("Reshaped Tensor:\n", reshaped)
-
-# 7. Tensor Conversion (NumPy ↔ Tensor)
 import numpy as np
+import tensorflow as tf
 
-# NumPy to Tensor
-np_array = np.array([10, 20, 30])
-tensor = tf.convert_to_tensor(np_array)
-print("Tensor:", tensor)
 
-# Tensor to NumPy
-print("NumPy Array:", tensor.numpy())
-
-# 8. Variables in TensorFlow 2
-v = tf.Variable([1.0, 2.0, 3.0])
-print("Initial Variable:", v)
-
-v.assign([4.0, 5.0, 6.0])
-print("Updated Variable:", v)
-
-# 9. Simple Example: Tensor Operations Using tf.function
 @tf.function
-def tensor_add(x, y):
+def tensor_add(x: tf.Tensor, y: tf.Tensor) -> tf.Tensor:
+    """Add two tensors using a TensorFlow graph function."""
     return x + y
 
-print(tensor_add(tf.constant(10), tf.constant(20)))
+
+def main() -> None:
+    """Run the TensorFlow examples and print their results."""
+    print("TensorFlow Version:", tf.__version__)
+
+    # Create scalar, vector, matrix, and explicitly typed tensors.
+    scalar = tf.constant(5)
+    vector = tf.constant([1, 2, 3, 4])
+    matrix = tf.constant([[1, 2], [3, 4]])
+    float_tensor = tf.constant([1, 2, 3], dtype=tf.float32)
+    print("Scalar:", scalar)
+    print("Vector:", vector)
+    print("Matrix:", matrix)
+    print("Float tensor:", float_tensor)
+
+    # Inspect tensor attributes.
+    attribute_tensor = tf.constant([[10, 20], [30, 40]])
+    print("Shape:", attribute_tensor.shape)
+    print("Data type:", attribute_tensor.dtype)
+    print("Rank (dimensions):", int(tf.rank(attribute_tensor).numpy()))
+
+    # Basic element-wise arithmetic.
+    left = tf.constant([2, 4, 6])
+    right = tf.constant([1, 3, 5])
+    print("Addition:", tf.add(left, right))
+    print("Subtraction:", tf.subtract(left, right))
+    print("Multiplication:", tf.multiply(left, right))
+    print("Division:", tf.divide(left, right))
+
+    # Matrix multiplication and transpose.
+    matrix_a = tf.constant([[1, 2], [3, 4]])
+    matrix_b = tf.constant([[5, 6], [7, 8]])
+    print("Matrix multiplication:\n", tf.matmul(matrix_a, matrix_b))
+    print("Transpose:\n", tf.transpose(matrix_a))
+
+    # Reshape a six-element vector into a 2-by-3 matrix.
+    values = tf.constant([1, 2, 3, 4, 5, 6])
+    print("Reshaped tensor:\n", tf.reshape(values, (2, 3)))
+
+    # Convert between NumPy arrays and TensorFlow tensors.
+    np_array = np.array([10, 20, 30])
+    tensor = tf.convert_to_tensor(np_array)
+    print("Tensor:", tensor)
+    print("NumPy array:", tensor.numpy())
+
+    # Create and update a TensorFlow variable.
+    variable = tf.Variable([1.0, 2.0, 3.0])
+    print("Initial variable:", variable)
+    variable.assign([4.0, 5.0, 6.0])
+    print("Updated variable:", variable)
+
+    # Call the graph-compiled addition function.
+    print("tf.function addition:", tensor_add(tf.constant(10), tf.constant(20)))
+
+
+if __name__ == "__main__":
+    main()
